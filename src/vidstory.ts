@@ -14,6 +14,8 @@ interface Shot {
   id: string;
   prompt: string;
   duration?: VideoDuration;
+  /** Optional list of character keys (from story.characters) to inject. Defaults to all. */
+  characters?: string[];
 }
 
 interface Storyline {
@@ -21,7 +23,10 @@ interface Storyline {
   model?: VideoModel;
   resolution?: VideoResolution;
   style?: string;
+  /** Single character description (legacy) ... */
   character?: string;
+  /** ... or a map of named character descriptions. */
+  characters?: Record<string, string>;
   audioTrack?: string;
   shots: Shot[];
 }
@@ -35,7 +40,16 @@ function run(cmd: string, args: string[]): Promise<void> {
 }
 
 function fullPrompt(s: Storyline, shot: Shot): string {
-  return [s.character, s.style, shot.prompt].filter(Boolean).join(", ");
+  const charDescs: string[] = [];
+  if (s.character) charDescs.push(s.character);
+  if (s.characters) {
+    const keys = shot.characters ?? Object.keys(s.characters);
+    for (const k of keys) {
+      const d = s.characters[k];
+      if (d) charDescs.push(d);
+    }
+  }
+  return [...charDescs, s.style, shot.prompt].filter(Boolean).join(", ");
 }
 
 async function main(): Promise<void> {

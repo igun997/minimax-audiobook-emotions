@@ -1,58 +1,110 @@
 {
-  "title": "Marah lalu Minta Maaf",
+  "title": "Sinta dan Reza - Marah lalu Minta Maaf",
   "language": "id",
   "model": "MiniMax-Hailuo-2.3",
   "resolution": "768P",
-  "style": "cinematic, warm indoor lighting, shallow depth of field, realistic, soft film grain, evening apartment",
-  "character": "a young Indonesian woman in her mid-20s, shoulder-length hair, casual home clothes, expressive face",
+  "style": "cinematic, warm tungsten indoor lighting, shallow depth of field, photorealistic, soft film grain, modern Jakarta apartment at dusk turning to night, 35mm look",
   "audioTrack": "out/sample3/master.mp3",
-  "notes": "Each shot is a separate T2V clip (max 10s). Generate per shot, then concat + mux with the narrated audio via FFmpeg. Prepend the global 'style' + 'character' to each prompt at generation time. Insert the [camera] command literally in the prompt.",
+  "characters": {
+    "sinta": "Sinta, an Indonesian woman in her late 20s, shoulder-length wavy black hair, oversized cream knit sweater, expressive almond eyes, natural light makeup",
+    "reza": "Reza, an Indonesian man in his early 30s, short tidy black hair, navy button-down shirt with sleeves rolled up, tired but gentle face, carrying a backpack"
+  },
+  "notes": "Each shot is a separate T2V clip (max 10s). Generate per shot, then concat + mux with the narrated audio via FFmpeg. Prepend the global 'style' and the relevant character description(s) to each prompt at generation time. Camera commands in [brackets] go literally in the prompt. Story arc: waiting -> anger -> hurt -> softening -> apology -> reconciliation.",
   "shots": [
     {
-      "id": "01-anger-entrance",
+      "id": "01-establishing",
       "duration": 6,
-      "emotion": "angry",
-      "prompt": "A young woman stands by the front door of a cozy living room at dusk, fists clenched, jaw tight, breathing hard, glaring toward the doorway, dim warm lamps behind her [Static shot]"
+      "beat": "setting",
+      "emotion": "quiet tension",
+      "prompt": "Wide establishing shot of a cozy Jakarta apartment living room at dusk, a small dining table neatly set for two with covered dishes, candles unlit, warm lamps glowing, no people yet [Static shot]"
     },
     {
-      "id": "02-anger-shout",
+      "id": "02-sinta-waiting",
       "duration": 6,
+      "beat": "waiting",
+      "emotion": "anxious",
+      "characters": ["sinta"],
+      "prompt": "Sinta sits alone on the sofa hugging a cushion, glancing repeatedly at her phone and the front door, foot tapping, dinner cooling on the table behind her [Push in]"
+    },
+    {
+      "id": "03-door-opens",
+      "duration": 6,
+      "beat": "arrival",
+      "emotion": "startled",
+      "prompt": "The front door opens and Reza steps in quietly with his backpack, looking apologetic and tired; Sinta rises sharply from the sofa in the foreground, back to camera [Static shot]"
+    },
+    {
+      "id": "04-sinta-anger-shout",
+      "duration": 6,
+      "beat": "anger peak",
       "emotion": "furious",
-      "prompt": "Close-up of the same woman shouting, eyebrows drawn together, eyes glistening with frustrated tears, sharp hand gesture pointing forward, dramatic warm lamplight [Push in]"
+      "characters": ["sinta"],
+      "prompt": "Close-up of Sinta shouting, eyebrows drawn together, eyes glistening with frustrated tears, sharp hand gesture pointing toward the door, dramatic warm lamplight on her face [Push in]"
     },
     {
-      "id": "03-anger-turn-away",
+      "id": "05-reza-reaction",
       "duration": 6,
-      "emotion": "hurt",
-      "prompt": "The woman turns her face away sharply, arms crossed, chest rising and falling, a set dinner table softly blurred in the background [Pan left]"
+      "beat": "guilt",
+      "emotion": "regretful, silent",
+      "characters": ["reza"],
+      "prompt": "Reza lowers his backpack and stands still, head slightly bowed, guilt and helplessness on his face as he listens, soft rim light from the hallway behind him [Static shot]"
     },
     {
-      "id": "04-shift-soften",
+      "id": "06-sinta-turn-away",
       "duration": 6,
-      "emotion": "calming",
-      "prompt": "The woman's shoulders slowly drop, her tense expression melting into vulnerability, gaze lowering, soft warm light catching her face [Pull out]"
+      "beat": "hurt",
+      "emotion": "hurt, crossed arms",
+      "characters": ["sinta"],
+      "prompt": "Sinta turns her face away sharply, arms crossed tightly, chest rising and falling, the set dinner table softly blurred between them [Pan left]"
     },
     {
-      "id": "05-apology-head-down",
+      "id": "07-soften",
       "duration": 6,
-      "emotion": "regretful",
-      "prompt": "The woman lowers her head, fingers nervously gripping the hem of her shirt, lips trembling as she begins to apologize, gentle intimate lighting [Static shot]"
+      "beat": "turn",
+      "emotion": "softening",
+      "characters": ["sinta"],
+      "prompt": "Sinta's tense shoulders slowly drop, her angry expression melting into vulnerability, gaze lowering to the floor, warm light catching the wet shine in her eyes [Pull out]"
     },
     {
-      "id": "06-apology-tearful-smile",
+      "id": "08-sinta-apology",
       "duration": 6,
+      "beat": "apology",
+      "emotion": "regretful, gentle",
+      "characters": ["sinta"],
+      "prompt": "Sinta lowers her head, fingers nervously gripping the hem of her sweater, lips trembling as she speaks softly, intimate close lighting [Static shot]"
+    },
+    {
+      "id": "09-reza-steps-closer",
+      "duration": 6,
+      "beat": "approach",
       "emotion": "tender",
-      "prompt": "Close-up of the woman with a tear sliding down her cheek and a small forgiving smile forming, eyes warm and apologetic, soft glowing lamplight [Push in]"
+      "prompt": "Reza steps slowly toward Sinta across the living room, expression warm and forgiving, reaching out a gentle hand, candles and lamps glowing between them [Tracking shot]"
     },
     {
-      "id": "07-reconcile",
+      "id": "10-tearful-smile",
       "duration": 6,
+      "beat": "release",
+      "emotion": "tender relief",
+      "characters": ["sinta"],
+      "prompt": "Close-up of Sinta with a single tear sliding down her cheek and a small forgiving smile forming as she looks up at Reza, soft glowing lamplight [Push in]"
+    },
+    {
+      "id": "11-embrace",
+      "duration": 6,
+      "beat": "reconcile",
       "emotion": "loving",
-      "prompt": "The woman reaches a hand gently toward the camera, eyes soft and affectionate, warm golden evening light filling the room, peaceful resolution [Zoom in]"
+      "prompt": "Sinta and Reza embrace gently in the middle of the warm living room, her face resting on his shoulder, his hand on the back of her head, eyes closed, peaceful [Pull out]"
+    },
+    {
+      "id": "12-dinner-together",
+      "duration": 6,
+      "beat": "resolution",
+      "emotion": "warm, content",
+      "prompt": "Sinta and Reza finally sit together at the candlelit dinner table, sharing a quiet laugh, the earlier tension gone, warm golden night light filling the apartment [Static shot]"
     }
   ],
   "assembly": {
-    "concat": "ffmpeg -f concat -safe 0 -i shots.txt -c copy storyboard_silent.mp4",
-    "mux": "ffmpeg -i storyboard_silent.mp4 -i out/sample3/master.mp3 -c:v copy -c:a aac -shortest marah_minta_maaf.mp4"
+    "concat": "ffmpeg -f concat -safe 0 -i clips.txt -c copy storyboard_silent.mp4",
+    "mux": "ffmpeg -i storyboard_silent.mp4 -i out/sample3/master.mp3 -c:v copy -c:a aac -shortest final.mp4"
   }
 }
