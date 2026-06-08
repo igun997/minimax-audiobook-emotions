@@ -1,0 +1,29 @@
+{
+  "name": "ln-voicers",
+  "version": "0.1.0",
+  "description": "Light-novel text-to-speech pipeline (MiniMax M3 analysis + MiniMax TTS, bilingual JA/EN)",
+  "type": "module",
+  "bin": {
+    "ttsify": "./dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
