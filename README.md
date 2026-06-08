@@ -73,6 +73,38 @@ M3 attributes the narrator and `アンガお兄ちゃん` plus the little sister
 characters, assigns a gender-matched MiniMax voice to each, and TTS synthesizes
 per-segment audio merged into `out/sample/master.mp3`.
 
+## Video generation (MiniMax Hailuo)
+
+Text-to-video via MiniMax's async `/v1/video_generation` API (overseas base
+`https://api.minimax.io/v1`). Single clip or a full storyboard muxed with the
+narrated `master.mp3`.
+
+Single clip:
+
+```bash
+npm run vidgen -- "City skyline at sunset [Push in]" --out out/city.mp4 \
+  --model MiniMax-Hailuo-2.3 --duration 6 --resolution 768P
+```
+
+Storyboard (multi-shot, concat + audio mux, needs `ffmpeg`):
+
+```bash
+npm run vidstory -- sample_storyline.json out/story
+```
+
+Flow: `POST /v1/video_generation` → `task_id`, poll
+`GET /v1/query/video_generation?task_id=` (`Preparing→Queueing→Processing→Success/Fail`)
+→ `file_id`, then `GET /v1/files/retrieve?file_id=` → `download_url` (valid 1h).
+
+Models: `MiniMax-Hailuo-2.3` (default), `-Fast`, `MiniMax-Hailuo-02`,
+`T2V-01-Director`, `T2V-01`. Limits: prompt ≤2000 chars; 1080P→6s only;
+10s→768P only. Camera commands like `[Push in]` `[Tracking shot]` `[Pan left]`
+go inline in the prompt. See `docs/research/2026-06-08-minimax-video-generation.md`.
+
+The `sample_storyline.json` storyboard turns the `sample3.txt` (Indonesian
+"marah → minta maaf") scene into 7 cinematic shots, generated per clip then
+merged with `out/sample3/master.mp3` into a narrated video.
+
 ## Design
 
 See `docs/plans/2026-06-08-ln-voicers-tts-pipeline-design.md`.

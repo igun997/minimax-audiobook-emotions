@@ -2,8 +2,10 @@ export interface Config {
   apiKey: string;
   chatUrl: string;
   ttsUrl: string;
+  videoUrl: string;
   m3Model: string;
   ttsModel: string;
+  videoModel: string;
   sampleRate: number;
   format: "mp3";
   channel: number;
@@ -22,8 +24,10 @@ export function loadConfig(overrides: Partial<Config> = {}): Config {
     apiKey,
     chatUrl: "https://api.minimax.io/v1/text/chatcompletion_v2",
     ttsUrl: "https://api.minimax.io/v1/t2a_v2",
+    videoUrl: "https://api.minimax.io/v1",
     m3Model: "MiniMax-M3",
     ttsModel: "speech-2.8-hd",
+    videoModel: "MiniMax-Hailuo-2.3",
     sampleRate: 32000,
     format: "mp3",
     channel: 1,

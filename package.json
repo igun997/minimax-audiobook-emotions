@@ -4,10 +4,14 @@
   "description": "Light-novel text-to-speech pipeline (MiniMax M3 analysis + MiniMax TTS, bilingual JA/EN)",
   "type": "module",
   "bin": {
-    "ttsify": "./dist/index.js"
+    "ttsify": "./dist/index.js",
+    "vidgen": "./dist/vidgen.js",
+    "vidstory": "./dist/vidstory.js"
   },
   "scripts": {
     "dev": "tsx src/index.ts",
+    "vidgen": "tsx src/vidgen.ts",
+    "vidstory": "tsx src/vidstory.ts",
     "build": "tsc",
     "start": "node dist/index.js",
     "test": "vitest run",
