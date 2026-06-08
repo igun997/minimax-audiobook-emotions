@@ -15,15 +15,26 @@ Tasks:
 1. Split the text into ordered segments by speaker turn or narration shift.
    Keep each segment text <= ${maxChars} characters. Do not drop or rewrite text.
 2. Attribute each segment to a stable character label. Use "Narrator" for narration.
-3. Detect each character's gender (male/female).
-4. Pick exactly one voice_id per character from the catalog below, matching gender.
+3. Detect each character's gender (male or female). Infer carefully from ALL cues:
+   - Pronouns: 彼=male, 彼女=female.
+   - Honorifics/titles: 姉/母/娘/妻/お嬢さん/女王/姫/婦人/ちゃん lean female;
+     兄/父/息子/夫/王/騎士/殿 lean male.
+   - Explicit statements (e.g. "女性もいた", "男二十八人、女四十四人") mean BOTH genders
+     exist in that group — split into separate male and female characters when they speak.
+   - Speech style, role, and context. Do NOT default everyone to male.
+   - If a story states a group has women, at least some speakers MUST be female.
+   - Only mark a character male when evidence points to male; otherwise weigh both.
+4. Pick exactly one voice_id per character from the catalog below. The voice's gender
+   MUST match the character's detected gender. Use a VARIETY of voices; do not assign
+   the same voice to multiple distinct characters. Prefer female voices for female
+   characters and male voices for male characters.
    The FIRST appearance of a character fixes its voice; reuse it for all later segments.
 5. Set "speed" per segment for pacing: ~0.9 for somber/narration, ~1.1 for action,
    1.0 default. Range 0.5-2.0.
 6. Optionally add a trailing "pause" marker like "<#0.8#>" after dramatic beats.
    Do not put emotion fields; the TTS model auto-handles emotion.
 
-Available voices (${langName}):
+Available voices (${langName}). female voices: ${voicesForLang(lang).filter((v) => v.gender === "female").map((v) => v.voiceId).join(", ")}. male voices: ${voicesForLang(lang).filter((v) => v.gender === "male").map((v) => v.voiceId).join(", ")}.
 ${voices}
 
 Output JSON shape:
@@ -35,7 +46,8 @@ Output JSON shape:
 
 Rules:
 - "character" in every segment MUST match a "label" in "characters".
-- "voiceId" MUST be one of the catalog ids above.
+- "voiceId" MUST be one of the catalog ids above, with matching gender.
+- A character's voiceId gender MUST equal its "gender" field.
 - segments MUST be ordered with index starting at 0, contiguous.`;
 }
 

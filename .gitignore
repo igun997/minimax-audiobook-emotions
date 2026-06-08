@@ -4,3 +4,4 @@ out/
 *.log
 .env
 .DS_Store
+sample*.txt

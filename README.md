@@ -44,6 +44,35 @@ out/<job>/
 
 Re-running the same input reuses `analysis.json` (skips the M3 call).
 
+## Sample input
+
+Plain `.txt`, one paragraph or line of dialogue per line. Dialogue in Japanese
+quotes (`「…」`) is attributed to speakers; narration stays with the narrator.
+
+```text
+　夕方の台所。あたしはお兄ちゃんのアンガを見つけて、ぱたぱたと駆け寄った。
+
+「アンガお兄ちゃん！ おかえりなさいっ」
+
+　あたしはにっこり笑って、お兄ちゃんの袖をきゅっと握った。
+
+「ねえねえ、今日ね、学校で絵を描いたの。アンガお兄ちゃんの絵だよ。見て見てっ」
+
+　アンガは靴を脱ぎながら、優しく笑った。
+
+「ただいま。お、すごいな。後でちゃんと見せてくれよ」
+```
+
+Run it:
+
+```bash
+npm run dev -- sample.txt --out out/sample
+```
+
+M3 attributes the narrator and `アンガお兄ちゃん` plus the little sister as distinct
+characters, assigns a gender-matched MiniMax voice to each, and TTS synthesizes
+per-segment audio merged into `out/sample/master.mp3`.
+
 ## Design
 
 See `docs/plans/2026-06-08-ln-voicers-tts-pipeline-design.md`.
